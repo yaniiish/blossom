@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Variables CSS miroir des tokens Tailwind (DESIGN.md)              */
+/* ------------------------------------------------------------------ */
+:root {
+  --cream: #f5efe0;
+  --off-white: #fbf7ee;
+  --pine: #1e5631;
+  --terracotta: #d94e1f;
+  --terracotta-deep: #b83e16;
+  --salmon: #d38a6e;
+  --mustard: #e3a92a;
+  --teal: #0f7a7a;
+  --gold: #c2a14e;
+  --ink: #2b2118;
+  --ink-soft: #5e5446;
+  --sand: #d6cbb3;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 72px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), Georgia, serif;
+    color: var(--pine);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 600;
+    line-height: 0.95;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  /* Ancres : compense la navbar sticky */
+  section[id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  /* Focus visible partout, jamais supprime */
+  :focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-blossom {
+    @apply mx-auto w-full max-w-container px-6;
+  }
+
+  /* Soulignement anime des liens de navigation */
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background-color: var(--terracotta);
+    transition: width 200ms var(--ease-smooth);
+  }
+  .nav-underline:hover::after,
+  .nav-underline:focus-visible::after {
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  /* Etat initial des elements reveles au scroll. GSAP gere le translateY puis
+     retire le transform inline (clearProps) pour ne pas casser les hover. */
+  .reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessibilite : prefers-reduced-motion                            */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* Les elements reveles restent visibles meme sans animation */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

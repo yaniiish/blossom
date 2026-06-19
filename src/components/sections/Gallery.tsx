@@ -34,8 +34,8 @@ export function Gallery() {
 
         {/* Onglets */}
         <div
-          role="tablist"
-          aria-label="Catégories de la galerie"
+          role="group"
+          aria-label="Filtrer la galerie par catégorie"
           className="mt-8 flex flex-wrap justify-center gap-3"
         >
           {galleryCategories.map((cat) => {
@@ -44,8 +44,7 @@ export function Gallery() {
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => selectCategory(cat.id)}
                 className={`rounded-pill px-6 py-2.5 font-body font-medium transition-all duration-200 ease-smooth focus-visible:outline-2 focus-visible:outline-pine focus-visible:outline-offset-2 ${
                   isActive

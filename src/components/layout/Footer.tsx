@@ -5,7 +5,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-teal text-cream">
+    <footer className="relative overflow-hidden bg-pine text-cream">
       {/* Motifs floraux discrets */}
       <Flower
         size={120}

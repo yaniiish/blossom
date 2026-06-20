@@ -12,11 +12,11 @@ function reducedMotion() {
   );
 }
 
-function Stars({ count }: { count: number }) {
+function Stars({ count, size }: { count: number; size: number }) {
   return (
     <div className="flex justify-center gap-1" aria-hidden="true">
       {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} width="18" height="18" viewBox="0 0 24 24" className="text-mustard">
+        <svg key={i} width={size} height={size} viewBox="0 0 24 24" className="text-mustard">
           <path
             fill="currentColor"
             d="M12 2l2.9 6.26L21.8 9l-5.2 4.78L18 21l-6-3.6L6 21l1.4-7.22L2.2 9l6.9-.74L12 2z"
@@ -30,10 +30,9 @@ function Stars({ count }: { count: number }) {
 /**
  * Carrousel d'avis : auto-rotation 6s avec crossfade 500ms, pause au hover et
  * au focus, fleches precedent/suivant (DESIGN.md §5 et §7).
- * Les slides sont empilees dans une meme cellule de grille : la hauteur
- * s'adapte au plus long avis, sans saut de mise en page.
+ * Variante `compact` pour une integration discrete (ex. dans le hero).
  */
-export function ReviewSlider() {
+export function ReviewSlider({ compact = false }: { compact?: boolean }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = reviews.length;
@@ -56,7 +55,7 @@ export function ReviewSlider() {
       role="region"
       aria-roledescription="carrousel"
       aria-label="Avis clients Google"
-      className="relative mx-auto max-w-2xl"
+      className={`relative mx-auto ${compact ? "w-full" : "max-w-2xl"}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -69,15 +68,25 @@ export function ReviewSlider() {
             <blockquote
               key={review.author}
               aria-hidden={!isActive}
-              className={`col-start-1 row-start-1 px-10 text-center transition-opacity duration-500 ease-smooth sm:px-14 ${
-                isActive ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
+              className={`col-start-1 row-start-1 text-center transition-opacity duration-500 ease-smooth ${
+                compact ? "px-8" : "px-10 sm:px-14"
+              } ${isActive ? "opacity-100" : "pointer-events-none opacity-0"}`}
             >
-              <Stars count={review.rating} />
-              <p className="mt-4 font-body text-base leading-relaxed text-ink sm:text-lg">
+              <Stars count={review.rating} size={compact ? 14 : 18} />
+              <p
+                className={`font-body text-ink ${
+                  compact
+                    ? "mt-2 line-clamp-4 text-sm leading-relaxed"
+                    : "mt-4 text-base leading-relaxed sm:text-lg"
+                }`}
+              >
                 « {review.text} »
               </p>
-              <footer className="mt-4 font-display text-base font-medium text-pine">
+              <footer
+                className={`font-display font-medium text-pine ${
+                  compact ? "mt-2 text-sm" : "mt-4 text-base"
+                }`}
+              >
                 {review.author}
               </footer>
             </blockquote>
@@ -85,10 +94,10 @@ export function ReviewSlider() {
         })}
       </div>
 
-      <SliderArrow direction="prev" onClick={() => go(active - 1)} />
-      <SliderArrow direction="next" onClick={() => go(active + 1)} />
+      <SliderArrow direction="prev" compact={compact} onClick={() => go(active - 1)} />
+      <SliderArrow direction="next" compact={compact} onClick={() => go(active + 1)} />
 
-      <div className="mt-6 flex justify-center gap-2">
+      <div className={`flex justify-center gap-2 ${compact ? "mt-3" : "mt-6"}`}>
         {reviews.map((review, i) => (
           <button
             key={review.author}
@@ -109,21 +118,24 @@ export function ReviewSlider() {
 function SliderArrow({
   direction,
   onClick,
+  compact,
 }: {
   direction: "prev" | "next";
   onClick: () => void;
+  compact: boolean;
 }) {
   const isPrev = direction === "prev";
+  const dim = compact ? "h-8 w-8" : "h-10 w-10";
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={isPrev ? "Avis précédent" : "Avis suivant"}
-      className={`absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-pill text-pine transition-colors duration-200 hover:text-terracotta focus-visible:outline-2 focus-visible:outline-pine focus-visible:outline-offset-2 ${
+      className={`absolute top-1/2 flex ${dim} -translate-y-1/2 items-center justify-center rounded-pill text-pine transition-colors duration-200 hover:text-terracotta focus-visible:outline-2 focus-visible:outline-pine focus-visible:outline-offset-2 ${
         isPrev ? "left-0" : "right-0"
       }`}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg width={compact ? 18 : 22} height={compact ? 18 : 22} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d={isPrev ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}
           stroke="currentColor"

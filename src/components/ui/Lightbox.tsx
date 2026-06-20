@@ -95,7 +95,7 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={current.alt}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-4 animate-fade-in sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-3 animate-fade-in sm:p-6"
       onClick={onClose}
     >
       <button
@@ -118,20 +118,18 @@ export function Lightbox({
       )}
 
       <figure
-        className="relative flex max-h-full max-w-5xl flex-col items-center"
+        className="relative flex max-h-[94vh] w-full max-w-6xl flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative flex max-h-[80vh] w-[88vw] max-w-4xl items-center justify-center">
-          <Image
-            src={current.src}
-            alt={current.alt}
-            width={1200}
-            height={1600}
-            sizes="88vw"
-            className="h-auto max-h-[80vh] w-auto rounded-card object-contain shadow-card-hover"
-          />
-        </div>
-        <figcaption className="mt-4 text-center text-sm text-cream">
+        <Image
+          src={current.src}
+          alt={current.alt}
+          width={1400}
+          height={1900}
+          sizes="92vw"
+          className="h-auto max-h-[86vh] w-auto max-w-full rounded-card object-contain shadow-card-hover"
+        />
+        <figcaption className="mt-3 text-center text-sm text-cream">
           {current.alt}
           {hasMany && (
             <span className="ml-2 text-cream/70">

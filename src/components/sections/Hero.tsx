@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { HoverTitle } from "@/components/ui/HoverTitle";
+import { ReviewSlider } from "@/components/ui/ReviewSlider";
 
 function InfoRow({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -33,7 +35,9 @@ export function Hero() {
 
       <div className="container-blossom animate-fade-in">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="tracking-tight text-pine">BLOSSOM</h1>
+          <HoverTitle as="h1" className="tracking-tight text-pine">
+            BLOSSOM
+          </HoverTitle>
           <p className="mt-3 font-body text-lg font-medium text-ink-soft sm:text-xl">
             <span aria-hidden="true">🍴 </span>
             {site.tagline}
@@ -90,20 +94,28 @@ export function Hero() {
                   <span>({site.google.reviewsCount} avis Google)</span>
                 </a>
               </div>
+
+              {/* Avis Google compacts, sous le CTA */}
+              <div className="mt-6 border-t border-sand pt-5">
+                <ReviewSlider compact />
+              </div>
             </div>
           </div>
 
-          {/* Devanture */}
+          {/* Devanture (image entiere, contour DA + hover) */}
           <div className="order-1 md:order-2">
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-card shadow-card-hover">
-              <Image
-                src="/images/devanture.png"
-                alt="Devanture du restaurant Blossom au 9 rue Gémare à Caen"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 45vw"
-                className="object-cover"
-              />
+            <div className="group mx-auto w-full max-w-sm rounded-card border-4 border-teal bg-off-white p-2 shadow-card-hover transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-terracotta hover:shadow-cta-hover sm:p-2.5">
+              <div className="overflow-hidden rounded-[8px]">
+                <Image
+                  src="/images/devanture.png"
+                  alt="Devanture du restaurant Blossom au 9 rue Gémare à Caen"
+                  width={1112}
+                  height={1319}
+                  priority
+                  sizes="(max-width: 768px) 90vw, 380px"
+                  className="h-auto w-full transition-transform duration-500 ease-smooth group-hover:scale-[1.04]"
+                />
+              </div>
             </div>
           </div>
         </div>

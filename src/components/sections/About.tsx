@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { HoverTitle } from "@/components/ui/HoverTitle";
 
 export function About() {
   return (
@@ -8,19 +9,19 @@ export function About() {
       <div className="container-blossom">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 lg:order-1">
-            <div className="relative aspect-[5/4] w-full overflow-hidden rounded-card shadow-card-hover">
+            <div className="group relative aspect-[5/4] w-full overflow-hidden rounded-card shadow-card transition-shadow duration-300 ease-smooth hover:shadow-card-hover">
               <Image
                 src="/images/about.png"
                 alt="Inès et Axel devant le bar central habillé de carrelage vert de Blossom"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
               />
             </div>
           </Reveal>
 
           <Reveal className="order-1 lg:order-2">
-            <h2>Le lieu de vie d&apos;Inès et Axel</h2>
+            <HoverTitle as="h2">Le lieu de vie d&apos;Inès et Axel</HoverTitle>
             <div className="mt-6 space-y-4 font-body text-ink-soft">
               <p>
                 Une page se tourne, une nouvelle aventure commence. Après huit ans à la

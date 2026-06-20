@@ -21,15 +21,22 @@ export function Hero() {
       id="accueil"
       className="relative isolate overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16"
     >
-      {/* Fond floral du header */}
+      {/* Fond floral du header : version mobile (portrait) et desktop (paysage) */}
+      <Image
+        src="/images/hero-bg-mobile.png"
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover opacity-90 md:hidden"
+      />
       <Image
         src="/images/hero-bg.png"
         alt=""
         aria-hidden="true"
         fill
-        priority
         sizes="100vw"
-        className="-z-10 object-cover opacity-90"
+        className="-z-10 hidden object-cover opacity-90 md:block"
       />
       <div className="absolute inset-0 -z-10 bg-cream/30" />
 

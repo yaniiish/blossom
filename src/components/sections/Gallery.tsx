@@ -5,6 +5,7 @@ import { gallery, galleryCategories, type GalleryCategoryId } from "@/data/galle
 import { Card } from "@/components/ui/Card";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
+import { HoverTitle } from "@/components/ui/HoverTitle";
 
 export function Gallery() {
   const [category, setCategory] = useState<GalleryCategoryId>("sale");
@@ -25,7 +26,7 @@ export function Gallery() {
       <div className="container-blossom">
         <Reveal>
           <div className="text-center">
-            <h2>Galerie</h2>
+            <HoverTitle as="h2">Galerie</HoverTitle>
             <p className="mx-auto mt-4 max-w-2xl font-body text-ink-soft">
               Un aperçu de nos assiettes salées, de nos douceurs maison et de nos boissons.
             </p>

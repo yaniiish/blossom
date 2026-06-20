@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/data/site";
+import { HoverTitle } from "@/components/ui/HoverTitle";
 
 interface FormValues {
   name: string;
@@ -49,7 +50,9 @@ export function Contact() {
     <section id="contact" className="bg-teal py-16 text-cream sm:py-24">
       <div className="container-blossom">
         <div className="text-center">
-          <h2 className="text-cream">Contact</h2>
+          <HoverTitle as="h2" className="text-cream">
+            Contact
+          </HoverTitle>
           <p className="mx-auto mt-4 max-w-2xl font-body text-cream/85">
             Venez nous voir, appelez-nous ou écrivez-nous. Nous serons ravis de vous accueillir.
           </p>

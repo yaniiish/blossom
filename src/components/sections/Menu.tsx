@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Carousel } from "@/components/ui/Carousel";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
+import { HoverTitle } from "@/components/ui/HoverTitle";
 
 export function Menu() {
   const [openFamily, setOpenFamily] = useState<string | null>(null);
@@ -19,7 +20,7 @@ export function Menu() {
       <div className="container-blossom">
         <Reveal>
           <div className="text-center">
-            <h2>La carte</h2>
+            <HoverTitle as="h2">La carte</HoverTitle>
             <p className="mx-auto mt-4 max-w-2xl font-body text-ink-soft">
               Une carte courte et soignée, midi et soir, accompagnée d&apos;une sélection de
               boissons. Cliquez sur une carte pour l&apos;ouvrir en grand.
@@ -31,7 +32,9 @@ export function Menu() {
           {menu.map((family) => (
             <div key={family.id}>
               <Reveal>
-                <h3 className="mb-6 text-pine">{family.label}</h3>
+                <HoverTitle as="h3" className="mb-6 text-pine">
+                  {family.label}
+                </HoverTitle>
               </Reveal>
               <RevealGroup>
                 <Carousel ariaLabel={`Cartes ${family.label} de Blossom`}>

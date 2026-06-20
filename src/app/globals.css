@@ -100,6 +100,37 @@
   .nav-underline:focus-visible::after {
     width: 100%;
   }
+
+  /* Effet "loupe" sur les titres : une copie coloree du texte est revelee
+     dans un cercle qui suit le curseur (--mx/--my mis a jour en JS). */
+  .hover-title {
+    position: relative;
+    display: inline-block;
+    --mx: 50%;
+    --my: 50%;
+  }
+  .hover-title__lens {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms var(--ease-smooth);
+    -webkit-mask-image: radial-gradient(
+      circle 90px at var(--mx) var(--my),
+      #000 0%,
+      #000 55%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      circle 90px at var(--mx) var(--my),
+      #000 0%,
+      #000 55%,
+      transparent 72%
+    );
+  }
+  .hover-title:hover .hover-title__lens {
+    opacity: 1;
+  }
 }
 
 @layer utilities {

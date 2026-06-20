@@ -64,6 +64,7 @@ export function Menu() {
         index={openIndex}
         onClose={() => setOpenIndex(null)}
         onIndexChange={setOpenIndex}
+        variant="tall"
       />
     </section>
   );

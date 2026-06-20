@@ -69,33 +69,39 @@ export function ReviewSlider({ compact = false }: { compact?: boolean }) {
               key={review.author}
               aria-hidden={!isActive}
               className={`col-start-1 row-start-1 text-center transition-opacity duration-500 ease-smooth ${
-                compact ? "px-8" : "px-10 sm:px-14"
+                compact ? "px-2" : "px-10 sm:px-14"
               } ${isActive ? "opacity-100" : "pointer-events-none opacity-0"}`}
             >
-              <Stars count={review.rating} size={compact ? 14 : 18} />
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                <Stars count={review.rating} size={compact ? 14 : 18} />
+                <cite
+                  className={`font-display font-medium not-italic text-pine ${
+                    compact ? "text-sm" : "text-base"
+                  }`}
+                >
+                  {review.author}
+                </cite>
+              </div>
               <p
                 className={`font-body text-ink ${
                   compact
                     ? "mt-2 line-clamp-4 text-sm leading-relaxed"
-                    : "mt-4 text-base leading-relaxed sm:text-lg"
+                    : "mt-3 text-base leading-relaxed sm:text-lg"
                 }`}
               >
                 « {review.text} »
               </p>
-              <footer
-                className={`font-display font-medium text-pine ${
-                  compact ? "mt-2 text-sm" : "mt-4 text-base"
-                }`}
-              >
-                {review.author}
-              </footer>
             </blockquote>
           );
         })}
       </div>
 
-      <SliderArrow direction="prev" compact={compact} onClick={() => go(active - 1)} />
-      <SliderArrow direction="next" compact={compact} onClick={() => go(active + 1)} />
+      {!compact && (
+        <>
+          <SliderArrow direction="prev" compact={compact} onClick={() => go(active - 1)} />
+          <SliderArrow direction="next" compact={compact} onClick={() => go(active + 1)} />
+        </>
+      )}
 
       <div className={`flex justify-center gap-2 ${compact ? "mt-3" : "mt-6"}`}>
         {reviews.map((review, i) => (

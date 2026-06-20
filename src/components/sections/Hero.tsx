@@ -39,6 +39,11 @@ export function Hero() {
         className="-z-10 hidden object-cover opacity-90 md:block"
       />
       <div className="absolute inset-0 -z-10 bg-cream/30" />
+      {/* Fondu vers le crème pour une transition douce avec la section suivante */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-cream sm:h-56"
+      />
 
       <div className="container-blossom animate-fade-in">
         <div className="mx-auto max-w-3xl text-center">

@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { HoverTitle } from "@/components/ui/HoverTitle";
 import { ReviewSlider } from "@/components/ui/ReviewSlider";
+import { HeroEntrance } from "@/components/ui/HeroEntrance";
 
 function InfoRow({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -45,8 +46,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-cream sm:h-56"
       />
 
-      <div className="container-blossom animate-fade-in">
-        <div className="mx-auto max-w-3xl text-center">
+      <HeroEntrance className="container-blossom">
+        <div className="hero-anim mx-auto max-w-3xl text-center">
           <HoverTitle as="h1" className="tracking-tight text-pine">
             BLOSSOM
           </HoverTitle>
@@ -58,7 +59,7 @@ export function Hero() {
 
         <div className="mt-10 grid items-center gap-8 md:mt-12 md:grid-cols-2 md:gap-12">
           {/* Infos pratiques */}
-          <div className="order-2 md:order-1">
+          <div className="hero-anim order-2 md:order-1">
             <div className="rounded-card bg-off-white/80 p-6 shadow-card backdrop-blur-sm sm:p-8">
               <ul className="space-y-4">
                 <InfoRow icon="🕒">
@@ -115,7 +116,7 @@ export function Hero() {
           </div>
 
           {/* Devanture (image entiere, contour DA + hover) */}
-          <div className="order-1 md:order-2">
+          <div className="hero-anim order-1 md:order-2">
             <div className="group mx-auto w-full max-w-sm rounded-card border-4 border-teal bg-off-white p-2 shadow-card-hover transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-terracotta hover:shadow-cta-hover sm:p-2.5">
               <div className="overflow-hidden rounded-[8px]">
                 <Image
@@ -133,7 +134,7 @@ export function Hero() {
         </div>
 
         {/* Fleche douce vers la suite */}
-        <div className="mt-12 flex justify-center">
+        <div className="hero-anim mt-12 flex justify-center">
           <a
             href="#qui-sommes-nous"
             aria-label="Découvrir la suite"
@@ -157,7 +158,7 @@ export function Hero() {
             </svg>
           </a>
         </div>
-      </div>
+      </HeroEntrance>
     </section>
   );
 }

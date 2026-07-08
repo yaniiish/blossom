@@ -1,3 +1,4 @@
+import { Loader } from "@/components/ui/Loader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -9,6 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <Loader />
       <Navbar />
       <main>
         <Hero />

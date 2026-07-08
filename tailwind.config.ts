@@ -61,10 +61,19 @@ const config: Config = {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "spin-slow": {
+          to: { transform: "rotate(360deg)" },
+        },
+        "logo-pop": {
+          "0%": { opacity: "0", transform: "scale(0.85)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
       },
       animation: {
         "bounce-soft": "bounce-soft 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite",
         "fade-in": "fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "spin-slow": "spin-slow 2.4s linear infinite",
+        "logo-pop": "logo-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

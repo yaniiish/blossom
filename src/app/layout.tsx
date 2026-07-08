@@ -38,6 +38,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${fraunces.variable} ${mulish.variable}`}>
+      <head>
+        {/* Sans JavaScript, on n'affiche jamais l'ecran de chargement */}
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html: "#site-loader{display:none!important}",
+            }}
+          />
+        </noscript>
+      </head>
       <body>{children}</body>
     </html>
   );

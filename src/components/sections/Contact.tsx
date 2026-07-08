@@ -48,7 +48,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="bg-teal py-16 text-cream sm:py-24">
-      <div className="container-blossom">
+      <div className="container-page">
         <div className="text-center">
           <HoverTitle as="h2" className="text-cream">
             Contact
@@ -100,7 +100,7 @@ export function Contact() {
 
             <div className="mt-6 overflow-hidden rounded-card shadow-card-hover">
               <iframe
-                title="Carte Google Maps vers Blossom, 9 rue Gémare à Caen"
+                title="Carte Google Maps vers Fougère, 24 rue Écuyère à Caen"
                 src={site.google.embedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

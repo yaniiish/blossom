@@ -8,7 +8,7 @@ const FADE_MS = 500;
 
 /**
  * Ecran de chargement rétro-botanique : fond crème, fleur du logo qui tourne
- * doucement, wordmark "Blossom", puis fondu de sortie.
+ * doucement, wordmark "Fougère", puis fondu de sortie.
  * Se retire seul après INTRO_VISIBLE_MS. Fallback no-JS via <noscript> (layout).
  */
 export function Loader() {
@@ -49,7 +49,7 @@ export function Loader() {
           className="animate-spin-slow"
         />
         <span className="font-display text-3xl font-semibold tracking-wide text-pine">
-          Blossom
+          Fougère
         </span>
       </div>
     </div>

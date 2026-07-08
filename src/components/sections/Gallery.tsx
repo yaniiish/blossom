@@ -23,7 +23,7 @@ export function Gallery() {
 
   return (
     <section id="galerie" className="bg-cream py-16 sm:py-24">
-      <div className="container-blossom">
+      <div className="container-page">
         <Reveal>
           <div className="text-center">
             <HoverTitle as="h2">Galerie</HoverTitle>

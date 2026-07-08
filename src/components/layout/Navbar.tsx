@@ -34,7 +34,7 @@ export function Navbar() {
       >
       <nav
         aria-label="Navigation principale"
-        className="container-blossom flex h-full items-center justify-between"
+        className="container-page flex h-full items-center justify-between"
       >
         <a
           href="#accueil"
@@ -43,7 +43,7 @@ export function Navbar() {
         >
           <Flower size={30} petalColor="var(--terracotta)" centerColor="var(--mustard)" />
           <span className="font-display text-2xl font-semibold text-pine">
-            Blossom
+            Fougère
           </span>
         </a>
 
@@ -92,7 +92,7 @@ export function Navbar() {
         hidden={!open}
         className="fixed inset-0 top-[72px] z-40 bg-cream md:hidden"
       >
-        <ul className="container-blossom flex flex-col items-center gap-8 pt-16">
+        <ul className="container-page flex flex-col items-center gap-8 pt-16">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a

@@ -46,10 +46,10 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-cream sm:h-56"
       />
 
-      <HeroEntrance className="container-blossom">
+      <HeroEntrance className="container-page">
         <div className="hero-anim mx-auto max-w-3xl text-center">
           <HoverTitle as="h1" className="tracking-tight text-pine">
-            BLOSSOM
+            FOUGÈRE
           </HoverTitle>
           <p className="mt-3 font-body text-lg font-medium text-ink-soft sm:text-xl">
             <span aria-hidden="true">🍴 </span>
@@ -115,15 +115,15 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Devanture (image entiere, contour DA + hover) */}
+          {/* Photo d'ambiance (image entiere, contour DA + hover) */}
           <div className="hero-anim order-1 md:order-2">
             <div className="group mx-auto w-full max-w-sm rounded-card border-4 border-teal bg-off-white p-2 shadow-card-hover transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-terracotta hover:shadow-cta-hover sm:p-2.5">
               <div className="overflow-hidden rounded-[8px]">
                 <Image
-                  src="/images/devanture.png"
-                  alt="Devanture du restaurant Blossom au 9 rue Gémare à Caen"
-                  width={1112}
-                  height={1319}
+                  src="/images/hero-vitrine.jpg"
+                  alt="Salle chaleureuse et végétale du restaurant Fougère à Caen"
+                  width={1080}
+                  height={1350}
                   priority
                   sizes="(max-width: 768px) 90vw, 380px"
                   className="h-auto w-full transition-transform duration-500 ease-smooth group-hover:scale-[1.04]"

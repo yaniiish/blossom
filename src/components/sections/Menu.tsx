@@ -17,7 +17,7 @@ export function Menu() {
 
   return (
     <section id="la-carte" className="bg-off-white py-16 sm:py-24">
-      <div className="container-blossom">
+      <div className="container-page">
         <Reveal>
           <div className="text-center">
             <HoverTitle as="h2">La carte</HoverTitle>
@@ -37,7 +37,7 @@ export function Menu() {
                 </HoverTitle>
               </Reveal>
               <RevealGroup>
-                <Carousel ariaLabel={`Cartes ${family.label} de Blossom`}>
+                <Carousel ariaLabel={`Cartes ${family.label} de Fougère`}>
                   {family.images.map((image, index) => (
                     <Card
                       key={image.src}

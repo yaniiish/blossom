@@ -1,18 +1,18 @@
 /**
- * Informations pratiques Blossom Caen (source de verite unique).
- * Reprises de SECTION.md. Textes affiches sans tiret cadratin.
+ * Informations pratiques Fougère Caen (source de verite unique).
+ * Etablissement fictif (demo portfolio). Textes affiches sans tiret cadratin.
  */
 export const site = {
-  name: "Blossom",
+  name: "Fougère",
   tagline: "Resto • Salon de thé • Bar convivial",
-  address: "9 rue Gémare, 14000 Caen",
-  addressShort: "9 rue Gémare, Caen",
+  address: "24 rue Écuyère, 14000 Caen",
+  addressShort: "24 rue Écuyère, Caen",
 
-  phoneDisplay: "02 31 85 30 30",
-  phoneHref: "tel:+33231853030",
+  phoneDisplay: "02 31 84 90 12",
+  phoneHref: "tel:+33231849012",
 
-  instagramHandle: "@blossom_caen",
-  instagramUrl: "https://www.instagram.com/blossom_caen",
+  instagramHandle: "@fougere.caen",
+  instagramUrl: "https://www.instagram.com",
 
   hours: [
     { days: "Mardi au Jeudi", time: "10h – 18h" },
@@ -20,11 +20,11 @@ export const site = {
   ] as const,
 
   google: {
-    rating: "4,8",
-    reviewsCount: 39,
-    url: "https://www.google.com/maps/search/?api=1&query=Blossom%20Caen%209%20rue%20G%C3%A9mare",
+    rating: "4,9",
+    reviewsCount: 47,
+    url: "https://www.google.com/maps/search/?api=1&query=Rue%20%C3%89cuy%C3%A8re%20Caen",
     embedUrl:
-      "https://www.google.com/maps?q=9%20rue%20G%C3%A9mare%2014000%20Caen&output=embed",
+      "https://www.google.com/maps?q=24%20rue%20%C3%89cuy%C3%A8re%2014000%20Caen&output=embed",
   },
 
   author: {

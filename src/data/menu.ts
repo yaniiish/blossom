@@ -18,20 +18,14 @@ export const menu: MenuFamily[] = [
     id: "food",
     label: "Food",
     images: [
-      { src: "/images/menu/food-1.webp", alt: "Carte des plats faits maison de Blossom, page 1" },
-      { src: "/images/menu/food-2.webp", alt: "Carte des plats faits maison de Blossom, page 2" },
-      { src: "/images/menu/food-3.webp", alt: "Carte des plats faits maison de Blossom, page 3" },
+      { src: "/images/menu/carte-plats.png", alt: "Carte des plats de Fougère, bientôt disponible" },
     ],
   },
   {
     id: "drinks",
     label: "Drinks",
     images: [
-      { src: "/images/menu/drinks-1.png", alt: "Carte des boissons de Blossom, page 1" },
-      { src: "/images/menu/drinks-2.png", alt: "Carte des boissons de Blossom, page 2" },
-      { src: "/images/menu/drinks-3.png", alt: "Carte des boissons de Blossom, page 3" },
-      { src: "/images/menu/drinks-4.png", alt: "Carte des boissons de Blossom, page 4" },
-      { src: "/images/menu/drinks-5.png", alt: "Carte des boissons de Blossom, page 5" },
+      { src: "/images/menu/carte-boissons.png", alt: "Carte des boissons de Fougère, bientôt disponible" },
     ],
   },
 ];

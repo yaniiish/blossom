@@ -78,7 +78,7 @@
 }
 
 @layer components {
-  .container-blossom {
+  .container-page {
     @apply mx-auto w-full max-w-container px-6;
   }
 

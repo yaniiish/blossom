@@ -20,12 +20,12 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-12 -right-10"
       />
 
-      <div className="container-blossom relative z-10 py-16">
+      <div className="container-page relative z-10 py-16">
         <div className="flex flex-col items-center gap-8 text-center">
           <div className="flex items-center gap-3">
             <Flower size={34} petalColor="var(--salmon)" centerColor="var(--mustard)" />
             <span className="font-display text-3xl font-semibold text-cream">
-              Blossom
+              Fougère
             </span>
           </div>
 
@@ -59,7 +59,7 @@ export function Footer() {
           <div className="h-px w-24 bg-cream/20" />
 
           <p className="font-body text-sm text-cream/80">
-            © {year} Blossom, site par{" "}
+            © {year} Fougère, site par{" "}
             <a
               href={site.author.url}
               target="_blank"

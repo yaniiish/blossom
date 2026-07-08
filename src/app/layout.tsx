@@ -17,17 +17,17 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://blossom-caen.fr"),
-  title: "Blossom Caen · Resto, salon de thé & bar",
+  metadataBase: new URL("https://fougere-caen.fr"),
+  title: "Fougère Caen · Resto, salon de thé & bar",
   description:
-    "Resto, salon de thé et bar convivial au 9 rue Gémare à Caen. Cuisine fait-maison, ambiance cosy. Ouvert du mardi au samedi.",
+    "Resto, salon de thé et bar convivial rue Écuyère à Caen. Cuisine fait-maison, ambiance cosy et végétale. Ouvert du mardi au samedi.",
   openGraph: {
-    title: "Blossom Caen · Resto, salon de thé & bar",
+    title: "Fougère Caen · Resto, salon de thé & bar",
     description:
-      "Resto, salon de thé et bar convivial au 9 rue Gémare à Caen. Cuisine fait-maison, ambiance cosy.",
+      "Resto, salon de thé et bar convivial rue Écuyère à Caen. Cuisine fait-maison, ambiance cosy et végétale.",
     type: "website",
     locale: "fr_FR",
-    images: [{ url: "/images/devanture.png", alt: "Devanture du restaurant Blossom à Caen" }],
+    images: [{ url: "/images/hero-vitrine.jpg", alt: "Salle chaleureuse du restaurant Fougère à Caen" }],
   },
 };
 
